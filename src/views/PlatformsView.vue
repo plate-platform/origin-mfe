@@ -12,14 +12,14 @@
           class="w-64"
         />
         
-        <Button variant="secondary" size="md" @click="showSettingsModal = true">
+        <Button v-if="canUpdateSettings" variant="secondary" size="md" @click="showSettingsModal = true">
           <template #icon>
             <Cog6ToothIcon class="h-4 w-4" />
           </template>
           GitOps Settings
         </Button>
         
-        <Button variant="primary" size="md" glow @click="showCreateModal = true">
+        <Button v-if="canCreatePlatform" variant="primary" size="md" glow @click="showCreateModal = true">
           <template #icon>
             <PlusIcon class="h-4 w-4" />
           </template>
@@ -158,7 +158,7 @@
                 </template>
                 View
               </Button>
-              <Button variant="danger" size="sm" @click="confirmDelete(platform)">
+              <Button v-if="canDeletePlatform" variant="danger" size="sm" @click="confirmDelete(platform)">
                 <template #icon>
                   <TrashIcon class="h-4 w-4" />
                 </template>
@@ -556,6 +556,7 @@ import {
   ExclamationTriangleIcon,
 } from '@heroicons/vue/24/outline'
 import { originApi } from '../services/originApi'
+import { usePermissions } from '../composables/usePermissions'
 import PageHeader from '../components/common/PageHeader.vue'
 import Card from '../components/common/Card.vue'
 import Button from '../components/common/Button.vue'
@@ -566,6 +567,7 @@ import LoadingSpinner from '../components/common/LoadingSpinner.vue'
 import EmptyState from '../components/common/EmptyState.vue'
 
 const router = useRouter()
+const { canCreatePlatform, canDeletePlatform, canUpdateSettings, isAdmin } = usePermissions()
 
 const loading = ref(true)
 const creating = ref(false)
